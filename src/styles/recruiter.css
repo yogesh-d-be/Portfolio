@@ -90,26 +90,6 @@
   font-size: 0.67rem;
 }
 
-.presentation-skip {
-  display: inline-flex;
-  min-height: 2.65rem;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  background: var(--color-card);
-  padding-inline: 0.8rem;
-  color: var(--color-text-primary);
-  font-size: 0.76rem;
-  font-weight: 600;
-  transition: border-color 150ms ease, color 150ms ease;
-}
-
-.presentation-skip:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
 .presentation-progress {
   display: grid;
   width: min(calc(100% - 2rem), 70rem);
@@ -724,6 +704,27 @@
   overflow-wrap: anywhere;
 }
 
+.presentation-contact__email-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: 0.14rem;
+  overflow-wrap: anywhere;
+}
+
+.presentation-contact__email-copy small {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+}
+
+.presentation-contact__email-address {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .presentation-contact__primary small {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
@@ -782,6 +783,7 @@
   display: grid;
   min-height: 4.5rem;
   grid-template-columns: minmax(7rem, 1fr) minmax(0, 2fr) minmax(11rem, 1fr);
+  grid-template-areas: "previous status actions";
   align-items: center;
   gap: 1rem;
   border-top: 1px solid rgba(41, 46, 56, 0.65);
@@ -816,8 +818,20 @@
 }
 
 .presentation-control--secondary {
+  grid-area: previous;
   justify-self: start;
   color: var(--color-text-secondary);
+}
+
+.presentation-control--skip {
+  border-color: var(--color-border);
+  background: var(--color-card);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.presentation-control--skip svg {
+  color: var(--color-accent);
 }
 
 .presentation-control--pause {
@@ -837,6 +851,7 @@
 }
 
 .presentation-navigation__status {
+  grid-area: status;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -859,6 +874,7 @@
 }
 
 .presentation-navigation__actions {
+  grid-area: actions;
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
@@ -870,6 +886,24 @@
 }
 
 @media (max-width: 900px) {
+  .presentation-navigation {
+    min-height: 5.4rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "previous status"
+      "actions actions";
+    gap: 0.3rem 0.7rem;
+    padding: 0.45rem clamp(0.8rem, 4vw, 1.5rem);
+  }
+
+  .presentation-navigation__status {
+    justify-content: flex-end;
+  }
+
+  .presentation-navigation__actions {
+    justify-content: space-between;
+  }
+
   .presentation-slide {
     gap: 1.5rem;
     padding: clamp(1.4rem, 3vw, 2.2rem);
@@ -1203,9 +1237,12 @@
   }
 
   .presentation-navigation {
-    min-height: 4.3rem;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 0.3rem;
+    min-height: 5.35rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "previous status"
+      "actions actions";
+    gap: 0.25rem 0.55rem;
     padding: 0.35rem 0.65rem calc(0.35rem + env(safe-area-inset-bottom));
   }
 
@@ -1318,8 +1355,7 @@
 
   .presentation-progress__fill,
   .presentation-control,
-  .presentation-side-control,
-  .presentation-skip {
+  .presentation-side-control {
     transition: none;
   }
 }

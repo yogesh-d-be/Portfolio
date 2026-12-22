@@ -209,7 +209,10 @@ function ContactSlide({ slide, onReplay }: { slide: ContactSlide; onReplay: () =
         </a>
         <a className="presentation-contact__email" href={`mailto:${profile.email}`}>
           <Mail aria-hidden="true" size={18} />
-          <span><small>EMAIL</small>{profile.email}</span>
+          <span className="presentation-contact__email-copy">
+            <small>EMAIL</small>
+            <span className="presentation-contact__email-address">{profile.email}</span>
+          </span>
           <ArrowUpRight aria-hidden="true" size={17} />
         </a>
         <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">

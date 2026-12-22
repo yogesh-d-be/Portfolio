@@ -150,7 +150,6 @@ function RecruiterPresentation() {
         <span className="presentation-header__title">60-Second Recruiter Overview</span>
         <div className="presentation-header__actions">
           <span className="presentation-header__duration">~{totalDurationSeconds}s</span>
-          <Link className="presentation-skip" to="/#projects">Skip Overview</Link>
         </div>
       </header>
 

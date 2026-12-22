@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 interface SlideNavigationProps {
   activeIndex: number;
@@ -46,6 +47,12 @@ function SlideNavigation({
       </div>
 
       <div className="presentation-navigation__actions">
+        {!isLastSlide ? (
+          <Link className="presentation-control presentation-control--skip" to="/">
+            <ArrowRight aria-hidden="true" size={16} /> Skip to Full Portfolio
+          </Link>
+        ) : null}
+
         {!reducedMotion && !completed ? (
           <button className="presentation-control presentation-control--pause" type="button" onClick={onTogglePause}>
             {paused ? <Play aria-hidden="true" size={15} /> : <Pause aria-hidden="true" size={15} />}
