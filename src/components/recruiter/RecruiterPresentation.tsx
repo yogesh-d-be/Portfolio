@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { TouchEvent as ReactTouchEvent } from 'react';
 import { ArrowLeft, ArrowRight, TerminalSquare } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -21,7 +21,14 @@ function RecruiterPresentation() {
     window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
   const touchStartX = useRef<number | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const currentSlide = slides[activeIndex];
+
+  useLayoutEffect(() => {
+    stageRef.current
+      ?.querySelector<HTMLElement>('.presentation-slide')
+      ?.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [activeIndex]);
 
   useEffect(() => {
     const onVisibilityChange = () => setDocumentHidden(document.hidden);
@@ -170,7 +177,7 @@ function RecruiterPresentation() {
         >
           <ArrowLeft aria-hidden="true" size={20} />
         </button>
-        <div className="presentation-stage" key={currentSlide.id}>
+        <div className="presentation-stage" key={currentSlide.id} ref={stageRef}>
           <PresentationSlide slide={currentSlide} onReplay={replay} />
         </div>
         <button
