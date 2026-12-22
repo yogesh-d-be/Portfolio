@@ -1,0 +1,692 @@
+.healboxx-page {
+  min-height: 100vh;
+  color: var(--color-text-primary);
+}
+
+.healboxx-container {
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.healboxx-skip-link {
+  position: fixed;
+  z-index: 120;
+  top: 0.75rem;
+  left: 0.75rem;
+  transform: translateY(-160%);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-card);
+  padding: 0.65rem 0.9rem;
+  color: var(--color-text-primary);
+}
+
+.healboxx-skip-link:focus {
+  transform: translateY(0);
+}
+
+.healboxx-header {
+  position: sticky;
+  z-index: 90;
+  top: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: rgb(13 15 18 / 96%);
+  backdrop-filter: blur(10px);
+}
+
+.healboxx-header__inner {
+  display: flex;
+  min-height: 4.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.healboxx-brand {
+  display: inline-flex;
+  min-height: 2.75rem;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  white-space: nowrap;
+}
+
+.healboxx-brand svg {
+  color: var(--color-accent);
+}
+
+.healboxx-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem 1.1rem;
+}
+
+.healboxx-nav-link,
+.healboxx-action {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.healboxx-nav-link:hover {
+  color: var(--color-accent);
+}
+
+.healboxx-action--primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #08110d;
+}
+
+.healboxx-action--primary:hover {
+  background: #67e8b5;
+  color: #08110d;
+}
+
+.healboxx-action--secondary {
+  border-color: var(--color-border);
+  background: #1d222a;
+  color: var(--color-text-primary);
+}
+
+.healboxx-action--secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.healboxx-eyebrow {
+  margin: 0;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.075em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.healboxx-hero {
+  border-bottom: 1px solid var(--color-border);
+  padding-block: clamp(2.8rem, 6vw, 5rem);
+}
+
+.healboxx-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(17rem, 0.8fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  margin-top: 1rem;
+}
+
+.healboxx-hero__copy,
+.healboxx-hero__scope,
+.healboxx-overview-card,
+.healboxx-responsibility-card,
+.healboxx-workflow-card,
+.healboxx-evidence-card,
+.healboxx-ownership-card,
+.healboxx-contact__panel {
+  min-width: 0;
+}
+
+.healboxx-hero__category {
+  margin: 0 0 0.55rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.healboxx-hero h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 6vw, 4.2rem);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+}
+
+.healboxx-hero__role {
+  margin: 0.85rem 0 0;
+  color: var(--color-accent);
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  font-weight: 650;
+}
+
+.healboxx-hero__summary {
+  max-width: 62ch;
+  margin: 1rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.healboxx-hero__stack,
+.healboxx-stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.healboxx-page .tech-badge {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--color-border);
+  border-radius: 0.45rem;
+  background: #1d222a;
+  padding: 0.3rem 0.55rem;
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.25;
+}
+
+.healboxx-page .tech-badge--primary {
+  border-color: rgb(74 222 165 / 30%);
+  background: rgb(74 222 165 / 10%);
+  color: var(--color-accent);
+}
+
+.healboxx-hero__scope {
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  padding: clamp(1.2rem, 2.2vw, 1.7rem);
+}
+
+.healboxx-hero__scope h2 {
+  margin: 0.75rem 0 0;
+  font-size: 1.22rem;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.healboxx-hero__scope > p:not(.healboxx-eyebrow) {
+  margin: 0.65rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.88rem;
+}
+
+.healboxx-hero__ownership-note {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  gap: 0.65rem;
+  margin-top: 1.2rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.healboxx-hero__ownership-note p {
+  margin: 0;
+}
+
+.healboxx-hero__ownership-icon {
+  color: var(--color-accent);
+}
+
+.healboxx-section {
+  border-bottom: 1px solid var(--color-border);
+  padding-block: var(--section-space);
+  scroll-margin-top: 5.5rem;
+}
+
+.healboxx-section--muted {
+  background: var(--color-surface-secondary);
+}
+
+.healboxx-section--compact {
+  padding-block: clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.healboxx-section .section-heading {
+  max-width: 46rem;
+}
+
+.healboxx-section .section-heading__title {
+  font-size: clamp(1.8rem, 3.5vw, 2.65rem);
+}
+
+.healboxx-section .section-heading__description {
+  max-width: 62ch;
+}
+
+.healboxx-section__content {
+  margin-top: clamp(1.6rem, 3vw, 2.25rem);
+}
+
+.healboxx-overview-grid,
+.healboxx-ownership-grid,
+.healboxx-evidence-grid,
+.healboxx-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.healboxx-overview-card,
+.healboxx-responsibility-card,
+.healboxx-workflow-card,
+.healboxx-evidence-card,
+.healboxx-ownership-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  padding: clamp(1.1rem, 2.1vw, 1.55rem);
+}
+
+.healboxx-overview-card--scope,
+.healboxx-ownership-card--mine {
+  border-color: rgb(74 222 165 / 48%);
+}
+
+.healboxx-overview-card h3,
+.healboxx-responsibility-card h3,
+.healboxx-workflow-card h3,
+.healboxx-evidence-card h3,
+.healboxx-ownership-card h3 {
+  margin: 0.55rem 0 0;
+  font-size: 1.07rem;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+.healboxx-overview-card > p:last-child {
+  margin: 0.7rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.89rem;
+  line-height: 1.65;
+}
+
+.healboxx-responsibilities {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.healboxx-responsibility-card {
+  min-height: 13.5rem;
+}
+
+.healboxx-responsibility-card__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.healboxx-responsibility-card__icon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid rgb(74 222 165 / 30%);
+  border-radius: 0.55rem;
+  background: rgb(74 222 165 / 8%);
+  color: var(--color-accent);
+}
+
+.healboxx-responsibility-card__index {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.healboxx-responsibility-card h3 {
+  margin-top: 1rem;
+}
+
+.healboxx-responsibility-card p {
+  margin: 0.55rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.healboxx-workflow-card {
+  margin: 0;
+}
+
+.healboxx-workflow-card__heading > p:last-child {
+  margin: 0.6rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.healboxx-concept-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.65rem;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.healboxx-concept-list__item {
+  display: flex;
+  min-height: 4rem;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  background: var(--color-surface-secondary);
+  padding: 0.85rem;
+  color: var(--color-text-primary);
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.healboxx-concept-list__item > span {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.healboxx-workflow-card figcaption {
+  margin-top: 0.9rem;
+  color: var(--color-text-muted);
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+
+.healboxx-stack-panel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.healboxx-stack-list {
+  margin-top: 0;
+  gap: 0.6rem;
+}
+
+.healboxx-stack-list .tech-badge {
+  font-size: 0.75rem;
+}
+
+.healboxx-stack-panel > p {
+  max-width: 65ch;
+  margin: 1rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.healboxx-evidence-card ul,
+.healboxx-ownership-card ul {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--color-text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.healboxx-evidence-card li::marker,
+.healboxx-ownership-card li::marker {
+  color: var(--color-accent);
+}
+
+.healboxx-evidence-card__note,
+.healboxx-ownership-card__note {
+  margin: 1rem 0 0;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.8rem;
+  color: var(--color-text-muted);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.healboxx-takeaways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.healboxx-takeaway {
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.8rem;
+}
+
+.healboxx-takeaway span {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.healboxx-takeaway p {
+  margin: 0.5rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+
+.healboxx-contact {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  scroll-margin-top: 5.5rem;
+}
+
+.healboxx-contact__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(14rem, 0.9fr);
+  gap: 1.5rem 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+
+.healboxx-contact__copy .section-heading__title {
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+}
+
+.healboxx-contact__copy .section-heading__description {
+  margin-top: 0.6rem;
+}
+
+.healboxx-contact__links {
+  display: grid;
+  align-content: center;
+  gap: 0.65rem;
+}
+
+.healboxx-contact__links a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-text-secondary);
+  font-size: 0.83rem;
+  overflow-wrap: anywhere;
+}
+
+.healboxx-contact__links svg {
+  flex: 0 0 auto;
+  color: var(--color-accent);
+}
+
+.healboxx-contact__links a:hover {
+  color: var(--color-accent);
+}
+
+.healboxx-contact__navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+}
+
+.healboxx-footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-secondary);
+}
+
+.healboxx-footer__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  min-height: 4rem;
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.healboxx-footer__inner > span {
+  text-align: center;
+}
+
+.healboxx-footer__top {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-self: end;
+  gap: 0.35rem;
+  color: var(--color-accent);
+}
+
+@media (max-width: 62rem) {
+  .healboxx-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .healboxx-workflow-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .healboxx-hero__scope {
+    max-width: 44rem;
+  }
+
+  .healboxx-responsibilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .healboxx-takeaways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 46rem) {
+  .healboxx-header__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    gap: 0.55rem;
+    padding-block: 0.75rem;
+  }
+
+  .healboxx-header__actions {
+    justify-content: flex-start;
+    gap: 0.3rem;
+  }
+
+  .healboxx-nav-link,
+  .healboxx-action {
+    min-height: 2.75rem;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.71rem;
+  }
+
+  .healboxx-hero {
+    padding-block: 2.5rem;
+  }
+
+  .healboxx-hero h1 {
+    font-size: clamp(2.55rem, 12vw, 3.3rem);
+  }
+
+  .healboxx-overview-grid,
+  .healboxx-ownership-grid,
+  .healboxx-evidence-grid,
+  .healboxx-workflow-grid,
+  .healboxx-contact__panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .healboxx-responsibilities {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .healboxx-responsibility-card {
+    min-height: 0;
+  }
+
+  .healboxx-workflow-grid {
+    gap: 0.85rem;
+  }
+
+  .healboxx-takeaways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .healboxx-contact__links {
+    align-content: start;
+  }
+
+  .healboxx-contact__navigation {
+    grid-column: auto;
+  }
+
+  .healboxx-footer__inner {
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    padding-block: 0.8rem;
+  }
+
+  .healboxx-footer__inner > span {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: left;
+  }
+
+  .healboxx-footer__top {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 24rem) {
+  .healboxx-header__actions {
+    align-items: stretch;
+  }
+
+  .healboxx-nav-link,
+  .healboxx-action {
+    font-size: 0.67rem;
+  }
+
+}

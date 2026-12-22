@@ -1,0 +1,25 @@
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+.vite/
+.cache/
+*.tsbuildinfo
+
+# Environment and local credentials
+.env*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local review artifacts and logs
+phase-*-review/
+github-push-report.txt
+*.log
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db

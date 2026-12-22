@@ -1,0 +1,11 @@
+.text-link {
+  display: inline-flex;
+  margin-top: 1.5rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
